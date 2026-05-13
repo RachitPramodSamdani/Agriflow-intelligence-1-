@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>AgriFlow Intelligence</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gd:#0F6E56;--gm:#1D9E75;--gl:#E1F5EE;--teal:#085041;
+  --dk:#2C2C2A;--mid:#5F5E5A;--lt:#F1EFE8;--pale:#FAFAF8;
+  --wh:#FFFFFF;--bd:#E5E3DC;--am:#BA7517;--al:#FAEEDA;
+  --bl:#185FA5;--bll:#E6F1FB;--rl:#FCEBEB;--rd:#A32D2D;
+}
+body{font-family:Arial,sans-serif;background:var(--pale);color:var(--dk);font-size:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;background:var(--wh);border-bottom:0.5px solid var(--bd);padding:12px 24px}
+.logo{display:flex;align-items:center;gap:12px}
+.li{width:32px;height:32px;background:var(--gm);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--wh);font-size:11px;font-weight:bold}
+.lt1{font-size:14px;font-weight:bold;color:var(--dk)}
+.ls{font-size:11px;color:var(--mid)}
+.tabs{display:flex;gap:6px}
+.tb{padding:6px 14px;font-size:12px;border:0.5px solid var(--bd);border-radius:6px;background:transparent;color:var(--mid);cursor:pointer}
+.tb:hover{background:var(--lt);color:var(--dk)}
+.tb.on{background:var(--lt);color:var(--dk);font-weight:bold;border-color:#ccc}
+.wrap{padding:24px;max-width:1100px;margin:0 auto}
+.pane{display:none}
+.sh{margin-bottom:20px}
+.sh h2{font-size:18px;font-weight:bold;color:var(--dk);margin-bottom:4px}
+.sh p{font-size:12px;color:var(--mid)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:4px 12px;font-size:11px;border:0.5px solid var(--bd);border-radius:20px;cursor:pointer;background:transparent;color:var(--mid)}
+.chip.on{border-color:var(--gm);background:var(--gl);color:var(--teal);font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sc{background:var(--wh);border:0.5px solid var(--bd);border-radius:10px;padding:14px 16px;cursor:pointer}
+.sc:hover{border-color:var(--gm)}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.cn{font-size:13px;font-weight:bold;color:var(--dk)}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:bold}
+.bsd{background:var(--al);color:var(--am)}
+.bsa{background:var(--bll);color:var(--bl)}
+.bsb{background:#EEEDFE;color:#3C3489}
+.bsc{background:#EAF3DE;color:#27500A}
+.bgr{background:var(--gl);color:var(--teal)}
+.cs{font-size:11px;color:var(--mid);margin-bottom:10px}
+.cm{display:flex;gap:16px;margin-bottom:10px}
+.ml{font-size:10px;color:var(--mid)}
+.mv{font-size:12px;font-weight:bold;color:var(--dk)}
+.sr{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sl{font-size:10px;color:var(--mid);flex:1}
+.sb{width:60px;height:4px;background:var(--lt);border-radius:2px;overflow:hidden}
+.sf{height:100%;border-radius:2px;background:var(--gm)}
+.sv{font-size:10px;font-weight:bold;color:var(--dk);width:28px;text-align:right}
+.vl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--wh);border:0.5px solid var(--bd);border-radius:10px;padding:20px}
+.pt{font-size:12px;font-weight:bold;color:var(--mid);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;color:var(--mid);margin-bottom:4px}
+.field input,.field select{width:100%;padding:7px 10px;font-size:13px;border:0.5px solid var(--bd);border-radius:6px;background:var(--wh);color:var(--dk);outline:none}
+.field input:focus,.field select:focus{border-color:var(--gm)}
+.pr{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pb{padding:3px 10px;font-size:11px;border:0.5px solid var(--bd);border-radius:20px;cursor:pointer;background:transparent;color:var(--mid)}
+.pb:hover{background:var(--lt);color:var(--dk)}
+.cbtn{width:100%;padding:10px;font-size:13px;font-weight:bold;background:var(--gm);color:var(--wh);border:none;border-radius:6px;cursor:pointer;margin-top:4px}
+.cbtn:hover{background:var(--gd)}
+.vrange{display:flex;gap:10px;margin-bottom:16px}
+.vb{flex:1;background:var(--lt);border-radius:8px;padding:12px;text-align:center}
+.vb.mid{background:var(--gl)}
+.vbl{font-size:10px;color:var(--mid);margin-bottom:4px}
+.vbv{font-size:18px;font-weight:bold;color:var(--dk)}
+.vb.mid .vbv{color:var(--teal)}
+.br{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--bd);font-size:12px}
+.br:last-child{border-bottom:none}
+.brl{color:var(--mid)}
+.brv{font-weight:bold;color:var(--dk)}
+.dt{width:100%;border-collapse:collapse;font-size:11px;margin-top:16px}
+.dt th{background:var(--gd);color:var(--wh);padding:6px 8px;text-align:center}
+.dt td{padding:6px 8px;border-bottom:0.5px solid var(--bd);text-align:right}
+.dt td:first-child{text-align:left;color:var(--mid)}
+.dt tr:nth-child(even) td{background:var(--pale)}
+.dt tr.tr td{font-weight:bold;color:var(--teal);background:var(--gl)}
+.sw{overflow-x:auto;margin-top:16px}
+.st{width:100%;border-collapse:collapse;font-size:11px}
+.st th{background:var(--gd);color:var(--wh);padding:5px 8px;text-align:center}
+.st td{padding:5px 8px;border:0.5px solid var(--bd);text-align:center}
+.sh2{background:var(--gl);color:var(--teal)}
+.sl2{background:var(--rl);color:var(--rd)}
+.scr{margin-bottom:10px}
+.scrh{display:flex;justify-content:space-between;margin-bottom:3px;font-size:11px}
+.scn{color:var(--mid)}
+.scv{font-weight:bold;color:var(--dk)}
+.sbar{height:5px;background:var(--lt);border-radius:3px;overflow:hidden}
+.sfill{height:100%;border-radius:3px}
+.fg{background:var(--gm)}
+.fa{background:var(--am)}
+.fr{background:var(--rd)}
+.verd{margin-top:14px;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:bold;text-align:center}
+.vi{background:var(--gl);color:var(--teal)}
+.vw{background:var(--al);color:var(--am)}
+.vp{background:var(--rl);color:var(--rd)}
+.ph{text-align:center;color:var(--mid);padding:40px 0;font-size:13px}
+.ml2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ms{margin-bottom:16px;padding-bottom:16px;border-bottom:0.5px solid var(--bd)}
+.ms:last-child{border-bottom:none;margin-bottom:0}
+.mst{font-size:10px;font-weight:bold;color:var(--mid);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.mi{font-size:12px;color:var(--dk);line-height:1.6;padding-left:12px;position:relative;margin-bottom:4px}
+.mi::before{content:"·";position:absolute;left:0;color:var(--gm)}
+.mc{font-size:17px;font-weight:bold;color:var(--dk);margin-bottom:4px}
+.md{font-size:12px;color:var(--mid);margin-bottom:10px}
+.mt{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--mid)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc{background:var(--pale);border-radius:8px;padding:10px}
+.pct{font-size:11px;font-weight:bold;color:var(--dk);margin-bottom:4px}
+.pcd{font-size:11px;color:var(--mid);line-height:1.5;margin-bottom:6px}
+.int{display:flex;align-items:center;gap:5px}
+.id{width:7px;height:7px;border-radius:50%}
+.il{font-size:10px;font-weight:bold}
+.ih{color:var(--rd)}.im{color:var(--am)}.ilow{color:var(--gm)}
+.dh{background:var(--rd)}.dm{background:var(--am)}.dlow{background:var(--gm)}
+.vc{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="logo">
+    <div class="li">AF</div>
+    <div>
+      <div class="lt1">AgriFlow Intelligence</div>
+      <div class="ls">India AgriTech &amp; Rural FinTech &middot; VC/PE Lens</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tb" onclick="sw('map')">Market Map</button>
+    <button class="tb" onclick="sw('val')">Valuation + DCF</button>
+    <button class="tb" onclick="sw('memo')">Deal Memo</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div id="pmap" class="pane">
+    <div class="sh">
+      <h2>India AgriTech &amp; Rural FinTech Landscape</h2>
+      <p>20 startups mapped by sector, stage, and investment thesis relevance. Click any card to prefill valuation.</p>
+    </div>
+    <div id="chips" class="chips"></div>
+    <div id="sgrid" class="grid"></div>
+  </div>
+
+  <div id="pval" class="pane">
+    <div class="sh">
+      <h2>Valuation Engine + DCF</h2>
+      <p>Revenue multiples &middot; 5-year DCF &middot; Sensitivity table &middot; VC Scorecard</p>
+    </div>
+    <div class="vl">
+      <div class="panel">
+        <div class="pt">Inputs</div>
+        <div style="font-size:11px;color:var(--mid);margin-bottom:6px">Prefill from startup</div>
+        <div id="prow" class="pr"></div>
+        <div class="field"><label>Startup Name</label><input type="text" id="vn" placeholder="e.g. Bijak"/></div>
+        <div class="field"><label>Sector</label>
+          <select id="vsec">
+            <option>Mandi Digitization</option>
+            <option>Agri Lending / Rural FinTech</option>
+            <option>B2B Agri Supply Chain</option>
+            <option>Farm Input / Advisory</option>
+            <option>Cold Chain / Logistics</option>
+            <option>Commodity Trading Platform</option>
+          </select>
+        </div>
+        <div class="field"><label>Stage</label>
+          <select id="vst">
+            <option>Seed</option><option>Series A</option><option>Series B</option>
+            <option>Series C</option><option>Growth/Pre-IPO</option>
+          </select>
+        </div>
+        <div class="field"><label>Revenue / ARR (Rs Cr)</label><input type="number" id="vrev" placeholder="e.g. 95"/></div>
+        <div class="field"><label>YoY Revenue Growth (%)</label><input type="number" id="vgr" placeholder="e.g. 88"/></div>
+        <div class="field"><label>Gross Margin (%)</label><input type="number" id="vgm" placeholder="e.g. 18"/></div>
+        <div class="field"><label>EBITDA Margin % (can be negative)</label><input type="number" id="veb" placeholder="e.g. -12"/></div>
+        <div class="field"><label>TAM (Rs Cr)</label><input type="number" id="vtam" placeholder="e.g. 180000"/></div>
+        <div class="field"><label>SCI Score (1-10)</label><input type="number" id="vsci" min="1" max="10" placeholder="e.g. 9"/></div>
+        <div class="field"><label>WACC (%)</label><input type="number" id="vwacc" value="18"/></div>
+        <div class="field"><label>Terminal Growth Rate (%)</label><input type="number" id="vtgr" value="4"/></div>
+        <button class="cbtn" onclick="calc()">Calculate Valuation</button>
+      </div>
+      <div class="panel" id="vout"><div class="ph">Fill in startup metrics and click Calculate</div></div>
+    </div>
+  </div>
+
+  <div id="pmemo" class="pane">
+    <div class="sh">
+      <h2>Investment Memo Generator</h2>
+      <p>Sector-specific thesis &middot; Risks &middot; Porter's Five Forces &middot; Team assessment &middot; Exit hypothesis</p>
+    </div>
+    <div class="ml2">
+      <div class="panel">
+        <div class="pt">Memo Inputs</div>
+        <div class="field"><label>Company Name</label><input type="text" id="mn" placeholder="e.g. Bijak"/></div>
+        <div class="field"><label>One-line Description</label><input type="text" id="mds" placeholder="e.g. Trust-layer platform for mandi traders"/></div>
+        <div class="field"><label>Sector</label>
+          <select id="msec">
+            <option>Mandi Digitization</option>
+            <option>Agri Lending / Rural FinTech</option>
+            <option>B2B Agri Supply Chain</option>
+            <option>Farm Input / Advisory</option>
+            <option>Cold Chain / Logistics</option>
+            <option>Commodity Trading Platform</option>
+          </select>
+        </div>
+        <div class="field"><label>Stage</label>
+          <select id="mst"><option>Seed</option><option>Series A</option><option>Series B</option><option>Series C</option></select>
+        </div>
+        <div class="field"><label>Revenue (Rs Cr)</label><input type="number" id="mrev" placeholder="e.g. 95"/></div>
+        <div class="field"><label>YoY Growth (%)</label><input type="number" id="mgr" placeholder="e.g. 88"/></div>
+        <div class="field"><label>Key Moat</label><input type="text" id="mmoat" placeholder="e.g. 200k+ verified arthiyas"/></div>
+        <div class="field"><label>Team Strength (1-10)</label><input type="number" id="mteam" min="1" max="10" placeholder="e.g. 7"/></div>
+        <div class="field"><label>Check Size (Rs Cr)</label><input type="number" id="mchk" placeholder="e.g. 25"/></div>
+        <div class="field"><label>Analyst Verdict</label>
+          <select id="mver"><option value="invest">Invest</option><option value="watch">Watch List</option><option value="pass">Pass</option></select>
+        </div>
+        <button class="cbtn" onclick="genMemo()">Generate Memo</button>
+      </div>
+      <div class="panel" id="mout"><div class="ph">Fill in company details and click Generate Memo</div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+var S=[
+  {name:"Ninjacart",  sec:"B2B Agri Supply Chain",       hq:"Bengaluru",yr:2015,stage:"Series C",      rev:2100,gr:38, gm:8, fund:2200, sci:6,tam:180000,sl:"Retailer network depth",        moat:"City-level fresh produce hubs; 180k+ retailer outlets"},
+  {name:"DeHaat",     sec:"Farm Input / Advisory",        hq:"Patna",    yr:2012,stage:"Series C",      rev:900, gr:80, gm:12,fund:1800, sci:8,tam:120000,sl:"Smallholder farmer touchpoints", moat:"Full-stack agri services; 1.8M+ farmer network"},
+  {name:"Jai Kisan",  sec:"Agri Lending / Rural FinTech", hq:"Mumbai",   yr:2018,stage:"Series B",      rev:110, gr:120,gm:55,fund:650,  sci:7,tam:300000,sl:"Last-mile NBFC partnerships",    moat:"Alt credit scoring using mandi and commodity data"},
+  {name:"Gramophone", sec:"Farm Input / Advisory",        hq:"Indore",   yr:2016,stage:"Series B",      rev:250, gr:65, gm:22,fund:550,  sci:7,tam:90000, sl:"Agri-entrepreneur network",       moat:"MP/CG last-mile via 3000+ agri-entrepreneur agents"},
+  {name:"Agrizy",     sec:"B2B Agri Supply Chain",        hq:"Bengaluru",yr:2021,stage:"Series A",      rev:180, gr:110,gm:10,fund:400,  sci:6,tam:200000,sl:"Processor-supplier linkages",     moat:"Processing-linked procurement; 3000+ agri processors"},
+  {name:"Arya.ag",    sec:"Commodity Trading Platform",   hq:"Delhi",    yr:2013,stage:"Series B",      rev:320, gr:70, gm:30,fund:900,  sci:8,tam:250000,sl:"Warehouse and trader network",    moat:"600+ warehouses; commodity-backed lending"},
+  {name:"AgroStar",   sec:"Farm Input / Advisory",        hq:"Pune",     yr:2013,stage:"Series C",      rev:400, gr:42, gm:28,fund:800,  sci:6,tam:90000, sl:"Digital farmer data depth",        moat:"D2C agri input brand and advisory to 7M+ farmers"},
+  {name:"Stellapps",  sec:"Farm Input / Advisory",        hq:"Bengaluru",yr:2011,stage:"Series B",      rev:60,  gr:50, gm:40,fund:350,  sci:7,tam:50000, sl:"Dairy value chain coverage",      moat:"IoT milk quality; 6M litre/day data coverage"},
+  {name:"Ecozen",     sec:"Cold Chain / Logistics",       hq:"Pune",     yr:2011,stage:"Series B",      rev:85,  gr:55, gm:35,fund:320,  sci:6,tam:70000, sl:"Cold node density",               moat:"Solar-powered cold rooms; off-grid rural functionality"},
+  {name:"Bijak",      sec:"Mandi Digitization",           hq:"Gurugram", yr:2019,stage:"Series B",      rev:95,  gr:88, gm:18,fund:450,  sci:9,tam:180000,sl:"Arthiya network depth",            moat:"200k+ verified arthiyas; credit scoring for mandi agents"},
+  {name:"Samunnati",  sec:"Agri Lending / Rural FinTech", hq:"Chennai",  yr:2014,stage:"Series C",      rev:550, gr:35, gm:60,fund:1400, sci:8,tam:300000,sl:"FPO and cooperative reach",        moat:"700+ FPOs financed across 23 states"},
+  {name:"FarMart",    sec:"Mandi Digitization",           hq:"Delhi",    yr:2020,stage:"Series A",      rev:45,  gr:150,gm:20,fund:200,  sci:7,tam:180000,sl:"Mandi and farmer linkages",        moat:"Procurement SaaS connecting buyers to 50k+ verified farmers"},
+  {name:"CropIn",     sec:"Farm Input / Advisory",        hq:"Bengaluru",yr:2010,stage:"Series C",      rev:70,  gr:40, gm:65,fund:500,  sci:5,tam:80000, sl:"Agri data source diversity",       moat:"AI crop monitoring SaaS; 200+ enterprise clients globally"},
+  {name:"Udaan",      sec:"B2B Agri Supply Chain",        hq:"Bengaluru",yr:2016,stage:"Growth/Pre-IPO",rev:8500,gr:22, gm:5, fund:10500,sci:5,tam:600000,sl:"Kirana and trader coverage",       moat:"India largest B2B commerce; 3M+ retailers"},
+  {name:"Dvara",      sec:"Agri Lending / Rural FinTech", hq:"Chennai",  yr:2019,stage:"Series A",      rev:30,  gr:90, gm:45,fund:180,  sci:6,tam:100000,sl:"Rural land registry reach",       moat:"Digital land record registry for rural credit underwriting"},
+  {name:"WayCool",    sec:"Cold Chain / Logistics",       hq:"Chennai",  yr:2015,stage:"Series C",      rev:1800,gr:30, gm:12,fund:2100, sci:7,tam:200000,sl:"Cold chain node density",          moat:"Integrated fresh food supply chain; 50+ collection hubs"},
+  {name:"KisanPay",   sec:"Mandi Digitization",           hq:"Jaipur",   yr:2022,stage:"Seed",          rev:8,   gr:200,gm:35,fund:40,   sci:8,tam:180000,sl:"Arthiya network depth",            moat:"UPI-based mandi payment rails; arthiya digitization"},
+  {name:"Agri10x",    sec:"Commodity Trading Platform",   hq:"Indore",   yr:2020,stage:"Series A",      rev:55,  gr:95, gm:25,fund:220,  sci:7,tam:250000,sl:"Mandi trader network",             moat:"Commodity price discovery; MP/Maharashtra agri belt"},
+  {name:"Unnati",     sec:"Mandi Digitization",           hq:"Delhi",    yr:2016,stage:"Series B",      rev:200, gr:60, gm:15,fund:600,  sci:9,tam:180000,sl:"Arthiya network depth",            moat:"Mandi SaaS and arthiya commission tracking"},
+  {name:"Aqgromalin", sec:"Farm Input / Advisory",        hq:"Chennai",  yr:2020,stage:"Series A",      rev:35,  gr:120,gm:30,fund:160,  sci:5,tam:60000, sl:"Aquaculture network reach",       moat:"Aquaculture input and advisory; expanding to SE Asia"}
+];
+
+var SB={"Seed":"bsd","Series A":"bsa","Series B":"bsb","Series C":"bsc","Growth/Pre-IPO":"bgr"};
+var SM={"Seed":{lo:4,mid:7,hi:12},"Series A":{lo:6,mid:10,hi:18},"Series B":{lo:8,mid:13,hi:22},"Series C":{lo:10,mid:16,hi:28},"Growth/Pre-IPO":{lo:12,mid:20,hi:35}};
+var AF="All";
+
+function sw(id){
+  document.querySelectorAll('.pane').forEach(function(p){p.style.display='none';});
+  document.querySelectorAll('.tb').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('p'+id).style.display='block';
+  var btns=document.querySelectorAll('.tb');
+  var map={map:0,val:1,memo:2};
+  btns[map[id]].classList.add('on');
+}
+
+function rChips(){
+  var secs=["All","Mandi Digitization","B2B Agri Supply Chain","Agri Lending / Rural FinTech","Farm Input / Advisory","Cold Chain / Logistics","Commodity Trading Platform"];
+  document.getElementById('chips').innerHTML=secs.map(function(s){
+    return '<button class="chip'+(s===AF?' on':'')+'" onclick="setF(\''+s+'\')">'+s+'</button>';
+  }).join('');
+}
+
+function setF(s){AF=s;rChips();rGrid();}
+
+function bCard(s){
+  var b=SB[s.stage]||'bsa';
+  var w=s.sci*10;
+  var r=s.rev>=1000?'Rs'+(s.rev/1000).toFixed(1)+'k Cr':'Rs'+s.rev+' Cr';
+  return '<div class="sc" onclick="pFill(\''+s.name+'\')">'+
+    '<div class="ct"><span class="cn">'+s.name+'</span><span class="badge '+b+'">'+s.stage+'</span></div>'+
+    '<div class="cs">'+s.sec+' &middot; '+s.hq+'</div>'+
+    '<div class="cm">'+
+      '<div><div class="ml">Revenue</div><div class="mv">'+r+'</div></div>'+
+      '<div><div class="ml">Growth</div><div class="mv">'+s.gr+'%</div></div>'+
+      '<div><div class="ml">GM</div><div class="mv">'+s.gm+'%</div></div>'+
+      '<div><div class="ml">Funding</div><div class="mv">Rs'+s.fund+' Cr</div></div>'+
+    '</div>'+
+    '<div class="sr"><span class="sl">'+s.sl+'</span>'+
+    '<div class="sb"><div class="sf" style="width:'+w+'%"></div></div>'+
+    '<span class="sv">'+s.sci+'/10</span></div></div>';
+}
+
+function rGrid(){
+  var f=AF==='All'?S:S.filter(function(s){return s.sec===AF;});
+  document.getElementById('sgrid').innerHTML=f.map(bCard).join('');
+}
+
+function rPBtns(){
+  document.getElementById('prow').innerHTML=S.slice(0,8).map(function(s){
+    return '<button class="pb" onclick="pFill(\''+s.name+'\')">'+s.name+'</button>';
+  }).join('');
+}
+
+function pFill(name){
+  var s=S.find(function(x){return x.name===name;});
+  if(!s)return;
+  document.getElementById('vn').value=s.name;
+  document.getElementById('vsec').value=s.sec;
+  document.getElementById('vst').value=s.stage;
+  document.getElementById('vrev').value=s.rev;
+  document.getElementById('vgr').value=s.gr;
+  document.getElementById('vgm').value=s.gm;
+  document.getElementById('vsci').value=s.sci;
+  document.getElementById('vtam').value=s.tam;
+  document.getElementById('veb').value=s.gm>30?-5:s.gm>15?-15:-25;
+  document.getElementById('vwacc').value=18;
+  document.getElementById('vtgr').value=4;
+  sw('val');
+  document.getElementById('vout').innerHTML='<div class="ph">Prefilled from '+s.name+'. Click Calculate.</div>';
+}
+
+function calc(){
+  var name=document.getElementById('vn').value||'Startup';
+  var stage=document.getElementById('vst').value;
+  var rev=parseFloat(document.getElementById('vrev').value)||0;
+  var gr=parseFloat(document.getElementById('vgr').value)||0;
+  var gm=parseFloat(document.getElementById('vgm').value)||0;
+  var sci=parseFloat(document.getElementById('vsci').value)||5;
+  var tam=parseFloat(document.getElementById('vtam').value)||0;
+  var eb=parseFloat(document.getElementById('veb').value)||(-20);
+  var wacc=(parseFloat(document.getElementById('vwacc').value)||18)/100;
+  var tgr=(parseFloat(document.getElementById('vtgr').value)||4)/100;
+
+  var m=SM[stage]||SM['Series B'];
+  var ga=gr>100?1.30:gr>60?1.15:gr>30?1.00:0.85;
+  var ma=gm>50?1.20:gm>30?1.10:gm>15?1.00:0.90;
+  var sa=sci>=8?1.10:sci>=6?1.00:0.92;
+  var c=ga*ma*sa;
+  var vlo=Math.round(rev*m.lo*c);
+  var vmid=Math.round(rev*m.mid*c);
+  var vhi=Math.round(rev*m.hi*c);
+
+  var grs=[gr/100,gr/100*0.8,gr/100*0.65,gr/100*0.5,gr/100*0.4];
+  var eps=[eb,eb+5,eb+8,eb+11,eb+14];
+  var revs=[rev],ebs=[],fcfs=[],pvs=[];
+  for(var y=0;y<5;y++){
+    var r2=revs[y]*(1+grs[y]);
+    var e=r2*(eps[y]/100);
+    var f=e-r2*0.05;
+    var p=f/Math.pow(1+wacc,y+1);
+    revs.push(Math.round(r2));
+    ebs.push(Math.round(e));
+    fcfs.push(Math.round(f));
+    pvs.push(Math.round(p));
+  }
+  var spv=pvs.reduce(function(a,b){return a+b;},0);
+  var tv=Math.round(fcfs[4]*(1+tgr)/(wacc-tgr));
+  var ptv=Math.round(tv/Math.pow(1+wacc,5));
+  var dcf=spv+ptv;
+  var tp=tam>0?(rev/tam*100):0;
+
+  var sc=[
+    {n:"Market Size &amp; TAM",  s:Math.min(100,tam>200000?90:tam>75000?75:tam>25000?60:40)},
+    {n:"Revenue Growth",         s:Math.min(100,Math.round(gr*0.9))},
+    {n:"Gross Margin Profile",   s:Math.min(100,Math.round(gm*1.5))},
+    {n:"SC Integration (SCI)",   s:Math.min(100,sci*10)},
+    {n:"Stage Premium",          s:stage==='Seed'?85:stage==='Series A'?75:stage==='Series B'?65:stage==='Series C'?55:45},
+    {n:"Path to Profitability",  s:eb>0?90:eb>-10?70:eb>-20?50:30}
+  ];
+  var wts=[0.20,0.20,0.15,0.15,0.15,0.15];
+  var ts=Math.round(sc.reduce(function(sum,x,i){return sum+x.s*wts[i];},0));
+
+  var wr=[wacc-0.04,wacc-0.02,wacc,wacc+0.02,wacc+0.04];
+  var tr=[tgr-0.02,tgr,tgr+0.02,tgr+0.04];
+  var srows=wr.map(function(w){
+    var cells=tr.map(function(t){
+      if(w<=t)return '<td>N/A</td>';
+      var tv2=Math.round(fcfs[4]*(1+t)/(w-t));
+      var pv2=Math.round(tv2/Math.pow(1+w,5));
+      var ps=fcfs.reduce(function(a,f,i){return a+Math.round(f/Math.pow(1+w,i+1));},0);
+      var tot=ps+pv2;
+      var cl=tot>dcf*1.15?'sh2':tot<dcf*0.85?'sl2':'';
+      return '<td class="'+cl+'">'+tot.toLocaleString('en-IN')+'</td>';
+    }).join('');
+    return '<tr><th>'+Math.round(w*100)+'%</th>'+cells+'</tr>';
+  }).join('');
+
+  var vc=ts>=70?'vi':ts>=50?'vw':'vp';
+  var vt=ts>=70?'Invest - Score '+ts+'/100':ts>=50?'Watch List - Score '+ts+'/100':'Pass - Score '+ts+'/100';
+
+  document.getElementById('vout').innerHTML=
+    '<div class="vrange">'+
+      '<div class="vb"><div class="vbl">Bear</div><div class="vbv">Rs'+vlo.toLocaleString('en-IN')+' Cr</div></div>'+
+      '<div class="vb mid"><div class="vbl">Base</div><div class="vbv">Rs'+vmid.toLocaleString('en-IN')+' Cr</div></div>'+
+      '<div class="vb"><div class="vbl">Bull</div><div class="vbv">Rs'+vhi.toLocaleString('en-IN')+' Cr</div></div>'+
+    '</div>'+
+    '<div class="br"><span class="brl">Base multiple ('+stage+')</span><span class="brv">'+m.mid+'x</span></div>'+
+    '<div class="br"><span class="brl">Growth adjustment</span><span class="brv">'+(ga>=1?'+':'')+Math.round((ga-1)*100)+'%</span></div>'+
+    '<div class="br"><span class="brl">Margin adjustment</span><span class="brv">'+(ma>=1?'+':'')+Math.round((ma-1)*100)+'%</span></div>'+
+    '<div class="br"><span class="brl">SCI adjustment ('+sci+'/10)</span><span class="brv">'+(sa>=1?'+':'')+Math.round((sa-1)*100)+'%</span></div>'+
+    '<div class="br"><span class="brl">Adjusted multiple</span><span class="brv">'+(m.mid*c).toFixed(1)+'x</span></div>'+
+    '<div class="br"><span class="brl">TAM penetration</span><span class="brv">'+tp.toFixed(2)+'%</span></div>'+
+    '<table class="dt">'+
+      '<tr><th>Metric</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4</th><th>Y5</th></tr>'+
+      '<tr><td>Revenue (Rs Cr)</td>'+revs.slice(1).map(function(v){return '<td>'+v.toLocaleString('en-IN')+'</td>';}).join('')+'</tr>'+
+      '<tr><td>EBITDA (Rs Cr)</td>'+ebs.map(function(v){return '<td>'+v.toLocaleString('en-IN')+'</td>';}).join('')+'</tr>'+
+      '<tr><td>Free Cash Flow</td>'+fcfs.map(function(v){return '<td>'+v.toLocaleString('en-IN')+'</td>';}).join('')+'</tr>'+
+      '<tr><td>PV of FCF</td>'+pvs.map(function(v){return '<td>'+v.toLocaleString('en-IN')+'</td>';}).join('')+'</tr>'+
+      '<tr class="tr"><td>DCF Equity Value</td><td colspan="4"></td><td>Rs'+dcf.toLocaleString('en-IN')+' Cr</td></tr>'+
+    '</table>'+
+    '<div class="pt" style="margin-top:20px">DCF Sensitivity - Equity Value (Rs Cr)</div>'+
+    '<div class="sw"><table class="st">'+
+      '<tr><th>WACC / TGR</th>'+tr.map(function(t){return '<th>'+Math.round(t*100)+'%</th>';}).join('')+'</tr>'+
+      srows+
+    '</table></div>'+
+    '<div class="pt" style="margin-top:20px">VC Scorecard</div>'+
+    sc.map(function(x,i){
+      var fc=x.s>=70?'fg':x.s>=50?'fa':'fr';
+      return '<div class="scr"><div class="scrh"><span class="scn">'+x.n+' (wt:'+Math.round(wts[i]*100)+'%)</span><span class="scv">'+x.s+'/100</span></div>'+
+        '<div class="sbar"><div class="sfill '+fc+'" style="width:'+x.s+'%"></div></div></div>';
+    }).join('')+
+    '<div class="verd '+vc+'">'+vt+'</div>';
+}
+
+var TDB={
+  "Mandi Digitization":{
+    thesis:["India's Rs18L Cr mandi trade is cash-based and opaque - digitization unlocks working capital, data, and financial services layers","Arthiyas are the trust nodes of Indian agri trade; the platform that digitizes them first builds an irreplaceable distribution moat","eNAM 2.0 and APMC reform create regulatory pull - compliance-first platforms gain from policy change","Digital transaction records enable credit scoring for historically unbanked mandi agents"],
+    risks:["Arthiya resistance to tools that expose commission opacity is a real adoption barrier","Cash economy inertia in tier-3 mandis; digital payment adoption may lag by 2-3 years","Reliance JioMart and Walmart-Ninjacart building captive supply chains with significant capital advantages"],
+    porter:{rivalry:{t:"High - Bijak, Unnati, FarMart all compete for the same mandi digitization white space",l:"h"},newEntrants:{t:"Medium - low capital entry but trust networks take years to build",l:"m"},suppliers:{t:"Low - arthiyas need the platform; switching costs high once onboarded",l:"l"},buyers:{t:"Medium - large agri corporates have negotiating power on platform fees",l:"m"},substitutes:{t:"Low - no credible digital substitute for arthiya trust layer yet",l:"l"}},
+    comps:["Bijak (Series B) - Rs1,560 Cr on Rs95 Cr rev - 16x","Unnati (Series B) - Rs1,200 Cr on Rs200 Cr rev - 6x","FarMart (Series A) - Rs400 Cr on Rs45 Cr rev - 9x"],
+    exit:"Strategic acquisition by agri NBFC or commodity exchange at 3-5x entry in 5-7 years. IPO possible at scale if credit AUM exceeds Rs2,000 Cr."
+  },
+  "Agri Lending / Rural FinTech":{
+    thesis:["India's Rs25L Cr rural credit gap is structurally underserved - formal banking penetration below 20%","Agri transaction data enables alternative underwriting unavailable to traditional banks","UPI, Jan Dhan, and Aadhaar create disbursement and KYC infrastructure that makes rural FinTech viable","RBI priority sector lending mandates create institutional demand for agri credit products"],
+    risks:["Monsoon and commodity price concentration risk - one bad season can spike NPAs significantly","Collections in rural markets require physical presence; operationally heavy model","RBI tightening on digital lenders; regulatory sensitivity is high in this segment"],
+    porter:{rivalry:{t:"Medium - Jai Kisan, Samunnati, Dvara occupy different niches; limited direct competition",l:"m"},newEntrants:{t:"Low - NBFC license, RBI approval, and collections infrastructure are high barriers",l:"l"},suppliers:{t:"Medium - banks and DFIs as funding partners; interest rate risk if concentration is high",l:"m"},buyers:{t:"Low - farmers and FPOs have few alternatives for structured agri credit",l:"l"},substitutes:{t:"Medium - moneylenders and arthiyas remain cheaper but riskier substitutes",l:"m"}},
+    comps:["Samunnati (Series C) - Rs4,500 Cr on Rs550 Cr rev - 8x","Jai Kisan (Series B) - Rs1,100 Cr on Rs110 Cr rev - 10x","Dvara (Series A) - Rs270 Cr on Rs30 Cr rev - 9x"],
+    exit:"NBFC acquisition or merger with larger rural bank. Public markets viable if AUM exceeds Rs5,000 Cr and NPA stays below 4%."
+  },
+  "B2B Agri Supply Chain":{
+    thesis:["Rs9L Cr fresh produce market has 30-40% wastage - supply chain efficiency is a structural value unlock","B2B aggregation compresses intermediary margins improving farmer price realization and buyer margin simultaneously","Grocery quick commerce growth is driving demand for reliable graded agri supply infrastructure"],
+    risks:["Working capital intensive; burn high in early cohorts requiring continuous equity injections","Perishability makes unit economics fragile; one logistics failure wipes out gross profit","Reliance and Walmart building captive agri supply chains with capital and distribution advantages"],
+    porter:{rivalry:{t:"Very high - Ninjacart, Agrizy, WayCool, Udaan all competing in overlapping segments",l:"h"},newEntrants:{t:"Low - logistics infrastructure and working capital requirements are significant barriers",l:"l"},suppliers:{t:"Low - farmers are price-takers; switching cost low for the platform on supplier side",l:"l"},buyers:{t:"High - large retailers and quick commerce platforms push aggressively on pricing",l:"h"},substitutes:{t:"High - traditional APMC mandis remain deeply entrenched in trade flows",l:"h"}},
+    comps:["Ninjacart (Series D) - Rs4,200 Cr on Rs2,100 Cr rev - 2x","WayCool (Series C) - Rs5,400 Cr on Rs1,800 Cr rev - 3x","Agrizy (Series A) - Rs720 Cr on Rs180 Cr rev - 4x"],
+    exit:"IPO once EBITDA positive. Strategic acquisition by Reliance/ITC/Walmart as captive supply chain."
+  },
+  "Farm Input / Advisory":{
+    thesis:["Input market is Rs2L Cr+ with massive distribution inefficiency via traditional dealer networks","Digital advisory increases yield 15-30% - significant willingness to pay from farmers once ROI is demonstrated","Data flywheel: advisory generates proprietary agronomic data that compounds into enterprise SaaS revenue"],
+    risks:["Farmer trust built over decades with local dealers - hard and expensive to displace","Advisory monetization at scale remains unproven; most revenue still from input sales","Counterfeit input problem in rural markets damages platform reputation"],
+    porter:{rivalry:{t:"High - AgroStar, DeHaat, Gramophone, CropIn competing in overlapping geographies",l:"h"},newEntrants:{t:"Medium - low SaaS entry cost but physical distribution is a genuine barrier",l:"m"},suppliers:{t:"Medium - agri input majors like Syngenta and Bayer have leverage on platform",l:"m"},buyers:{t:"Low - individual farmers have very low bargaining power",l:"l"},substitutes:{t:"Medium - local Krishi Kendras and government extension services are entrenched",l:"m"}},
+    comps:["AgroStar (Series C) - Rs2,800 Cr on Rs400 Cr rev - 7x","DeHaat (Series C) - Rs5,500 Cr on Rs900 Cr rev - 6x","CropIn (Series C) - Rs3,500 Cr on Rs70 Cr rev - 50x (SaaS premium)"],
+    exit:"SaaS re-rating possible if enterprise revenue exceeds 40% of total. Strategic acquisition by input major for distribution."
+  },
+  "Cold Chain / Logistics":{
+    thesis:["India has less than 5% cold chain penetration vs 85%+ in developed markets - structural gap not cyclical","Government PLI schemes create direct capex subsidy tailwinds reducing effective cost of build-out","Perishable exports ($5Bn+) require certified cold chain as a prerequisite - predictable B2B contract revenue"],
+    risks:["Hardware-heavy model leads to high capex and slow scaling - VC returns compressed vs software models","Power infrastructure in rural areas is unreliable adding operational complexity and maintenance cost","Organized competition from Snowman and ColdEx raising institutional capital with cost-of-capital advantage"],
+    porter:{rivalry:{t:"Medium - fragmented market; few national players at scale currently",l:"m"},newEntrants:{t:"Low - capex, land acquisition, and FSSAI regulatory approvals are significant hurdles",l:"l"},suppliers:{t:"Low - equipment sourcing is globally competitive; no supplier concentration",l:"l"},buyers:{t:"Medium - large food companies and agri exporters negotiate hard at scale",l:"m"},substitutes:{t:"Low - no credible substitute for certified cold chain in temperature-sensitive logistics",l:"l"}},
+    comps:["WayCool (Series C) - Rs5,400 Cr on Rs1,800 Cr rev - 3x","Ecozen (Series B) - Rs850 Cr on Rs85 Cr rev - 10x (solar premium)"],
+    exit:"IPO once network crosses 200+ nodes nationally. Acquisition by logistics major seeking cold chain capability."
+  },
+  "Commodity Trading Platform":{
+    thesis:["Price discovery is fragmented across 7,000+ mandis - a national digital layer creates systemic value","Commodity financing (warehouse receipts, FPO loans) is a high-margin layer above the trading platform","SEBI commodity derivatives expansion and eNAM integration create regulatory acceleration for compliant platforms"],
+    risks:["SEBI and APMC regulation limits certain trading structures - regulatory risk is platform-existential","Trust is hard to build in high-value commodity transactions; one fraud event can collapse adoption","Network effects are slow to build in fragmented markets; chicken-and-egg problem is acute"],
+    porter:{rivalry:{t:"Medium - Arya.ag, Bijak, Agri10x occupy different niches of the commodity stack",l:"m"},newEntrants:{t:"Low - SEBI registration, warehouse network, and trader trust are high structural barriers",l:"l"},suppliers:{t:"Low - farmers and FPOs are price-takers on the platform",l:"l"},buyers:{t:"Medium - large commodity buyers have volume leverage on transaction fees",l:"m"},substitutes:{t:"High - traditional APMC mandis and moneylender-funded informal trade are deeply entrenched",l:"h"}},
+    comps:["Arya.ag (Series B) - Rs3,200 Cr on Rs320 Cr rev - 10x","Agri10x (Series A) - Rs550 Cr on Rs55 Cr rev - 10x"],
+    exit:"Acquisition by commodity exchange (MCX, NCDEX) or financial institution. IPO viable if AUM crosses Rs10,000 Cr."
+  }
+};
+
+var FL={"rivalry":"Competitive Rivalry","newEntrants":"Threat of New Entrants","suppliers":"Supplier Power","buyers":"Buyer Power","substitutes":"Threat of Substitutes"};
+
+function genMemo(){
+  var name=document.getElementById('mn').value||'Company';
+  var desc=document.getElementById('mds').value||'AgriTech startup';
+  var sec=document.getElementById('msec').value;
+  var stage=document.getElementById('mst').value;
+  var rev=document.getElementById('mrev').value;
+  var gr=document.getElementById('mgr').value;
+  var moat=document.getElementById('mmoat').value;
+  var team=parseInt(document.getElementById('mteam').value)||6;
+  var chk=document.getElementById('mchk').value;
+  var ver=document.getElementById('mver').value;
+  var db=TDB[sec]||TDB['Mandi Digitization'];
+
+  var td=team>=8?'Exceptional domain expertise with institutional pedigree. Likely repeat founder or IIT/IIM background.':team>=6?'Strong domain fit and functional coverage. Backed by credible VC signal.':'Domain exposure present but team gaps possible. Key-person risk warrants diligence.';
+  var tn=(stage==='Seed'||stage==='Series A')?'At '+stage+', team quality is the primary de-risking factor - product and market can pivot, team quality cannot.':'At '+stage+', team quality is partially de-risked by track record. Focus diligence on execution capability.';
+
+  var vc=ver==='invest'?'vi':ver==='watch'?'vw':'vp';
+  var vt=ver==='invest'?'Invest':ver==='watch'?'Watch List':'Pass';
+
+  var ph=Object.keys(db.porter).map(function(k){
+    var f=db.porter[k];
+    var lc=f.l==='h'?'ih':f.l==='m'?'im':'ilow';
+    var dc=f.l==='h'?'dh':f.l==='m'?'dm':'dlow';
+    var lt=f.l==='h'?'High':f.l==='m'?'Medium':'Low';
+    return '<div class="pc"><div class="pct">'+FL[k]+'</div><div class="pcd">'+f.t+'</div>'+
+      '<div class="int"><div class="id '+dc+'"></div><span class="il '+lc+'">'+lt+'</span></div></div>';
+  }).join('');
+
+  document.getElementById('mout').innerHTML=
+    '<div class="ms"><div class="mc">'+name+'</div><div class="md">'+desc+'</div>'+
+    '<div class="mt"><span>'+sec+'</span><span>&middot;</span><span>'+stage+'</span>'+
+    (rev?'<span>&middot;</span><span>Rev: Rs'+rev+' Cr</span>':'')+
+    (gr?'<span>&middot;</span><span>Growth: '+gr+'%</span>':'')+
+    (chk?'<span>&middot;</span><span>Check: Rs'+chk+' Cr</span>':'')+
+    '</div></div>'+
+    '<div class="ms"><div class="mst">Investment Thesis</div>'+db.thesis.map(function(t){return '<div class="mi">'+t+'</div>';}).join('')+'</div>'+
+    (moat?'<div class="ms"><div class="mst">Competitive Moat</div><div class="mi">'+moat+'</div></div>':'')+
+    '<div class="ms"><div class="mst">Team Assessment</div><div class="mi">Score: '+team+'/10 - '+td+'</div><div class="mi">'+tn+'</div></div>'+
+    '<div class="ms"><div class="mst">Key Risks</div>'+db.risks.map(function(r){return '<div class="mi">'+r+'</div>';}).join('')+'</div>'+
+    '<div class="ms"><div class="mst">Porter\'s Five Forces</div><div class="pg">'+ph+'</div></div>'+
+    '<div class="ms"><div class="mst">Comparable Transactions</div>'+db.comps.map(function(c){return '<div class="mi">'+c+'</div>';}).join('')+'</div>'+
+    '<div class="ms"><div class="mst">Exit Hypothesis</div><div class="mi">'+db.exit+'</div></div>'+
+    '<div class="ms"><div class="mst">Analyst Verdict</div><span class="vc '+vc+'">'+vt+'</span></div>';
+}
+
+rChips();
+rGrid();
+rPBtns();
+sw('map');
+</script>
+</body>
+</html>
